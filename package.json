@@ -119,7 +119,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "mocha": "^11.7.6",
-    "oxfmt": "~0.52",
+    "oxfmt": "~0.82",
     "oxlint": "^1.67",
     "playwright": "^1.60",
     "rimraf": "^6.1.3",
