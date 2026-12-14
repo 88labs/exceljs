@@ -36,13 +36,12 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
-      - uses: flatt-security/setup-takumi-guard-npm@8f53b50568e4466f2d92504f349c05b9ffcb8b59 # v1
+      - uses: flatt-security/setup-takumi-guard-npm@14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd # v1.4.0
         with:
           bot-id: "BT01KJW2C86AE4TDJRN1YH21K840" # 88labs
       - name: Install dependencies
         shell: bash
         run: npm install || (sleep 30 && npm install) || (sleep 60 && npm install)
-      - run: git checkout -- .npmrc || true
       - name: Install Playwright Chromium
         run: npx playwright install chromium --with-deps
       - run: npm test
@@ -55,6 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -63,13 +63,12 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-      - uses: flatt-security/setup-takumi-guard-npm@8f53b50568e4466f2d92504f349c05b9ffcb8b59 # v1
+      - uses: flatt-security/setup-takumi-guard-npm@14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd # v1.4.0
         with:
           bot-id: "BT01KJW2C86AE4TDJRN1YH21K840" # 88labs
       - name: Install dependencies
         shell: bash
         run: npm install || (sleep 30 && npm install) || (sleep 60 && npm install)
-      - run: git checkout -- .npmrc || true
       - name: Check formatting
         run: npx oxfmt . --check
       - run: npm run lint
@@ -88,12 +87,11 @@ jobs:
         with:
           node-version: 20
           cache: "npm"
-      - uses: flatt-security/setup-takumi-guard-npm@8f53b50568e4466f2d92504f349c05b9ffcb8b59 # v1
+      - uses: flatt-security/setup-takumi-guard-npm@14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd # v1.4.0
         with:
           bot-id: "BT01KJW2C86AE4TDJRN1YH21K840" # 88labs
       - name: Install dependencies
         run: npm install || (sleep 30 && npm install) || (sleep 60 && npm install)
-      - run: git checkout -- .npmrc || true
       - run: npm run benchmark
         env:
           CI: true
@@ -112,12 +110,11 @@ jobs:
         with:
           node-version: 20
           cache: "npm"
-      - uses: flatt-security/setup-takumi-guard-npm@8f53b50568e4466f2d92504f349c05b9ffcb8b59 # v1
+      - uses: flatt-security/setup-takumi-guard-npm@14f07d0cbc739b42a1b7c70a04c2b84cd1318ddd # v1.4.0
         with:
           bot-id: "BT01KJW2C86AE4TDJRN1YH21K840" # 88labs
       - name: Install dependencies
         run: npm install || (sleep 30 && npm install) || (sleep 60 && npm install)
-      - run: git checkout -- .npmrc || true
       - run: npm install typescript
       - run: tsc index.d.ts --ignoreConfig --types node
         env:
